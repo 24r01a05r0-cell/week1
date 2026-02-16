@@ -1,0 +1,74 @@
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #1f2937;
+  background: #f6f8fb;
+}
+body {
+  margin: 0;
+}
+header {
+  background: #0f172a;
+  color: #fff;
+  padding: 1rem 2rem;
+}
+main {
+  padding: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+.grid {
+  display: grid;
+  gap: 0.8rem;
+}
+.grid.two {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+input, select, textarea, button {
+  padding: 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #d2d6dc;
+}
+button {
+  background: #2563eb;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+button.secondary {
+  background: #4b5563;
+}
+#map {
+  height: 320px;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.status {
+  font-weight: 600;
+}
+.hidden {
+  display: none;
+}
+.item {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+img.preview {
+  width: 180px;
+  border-radius: 8px;
+  margin-top: 0.4rem;
+}
+code {
+  background: #e5e7eb;
+  padding: 0.2rem 0.4rem;
+  border-radius: 5px;
+}

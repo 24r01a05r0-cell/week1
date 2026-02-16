@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Location Accuracy & Pickup Verification</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Smart Location Accuracy & Pickup Verification System</h1>
+    <p>Hyper-local delivery address refinement demo (Customer / Rider / Admin)</p>
+  </header>
+
+  <main>
+    <section class="card" id="auth-section">
+      <h2>1) Login or Register</h2>
+      <div class="grid two">
+        <form id="register-form">
+          <h3>Create account</h3>
+          <input required name="name" placeholder="Full name" />
+          <input required name="email" type="email" placeholder="Email" />
+          <input required name="password" type="password" placeholder="Password" />
+          <select name="role" required>
+            <option value="customer">Customer</option>
+            <option value="rider">Rider</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button type="submit">Register</button>
+        </form>
+
+        <form id="login-form">
+          <h3>Sign in</h3>
+          <input required name="email" type="email" placeholder="Email" />
+          <input required name="password" type="password" placeholder="Password" />
+          <button type="submit">Login</button>
+        </form>
+      </div>
+      <p id="auth-status" class="status"></p>
+    </section>
+
+    <section class="card hidden" id="customer-panel">
+      <h2>2) Customer: Set precise location</h2>
+      <p>Drag the main pin to correct your location. Add entry point, orientation, landmark image, and instructions.</p>
+      <div id="map"></div>
+
+      <form id="location-form" class="grid two">
+        <input name="title" required placeholder="Location title (e.g., Home - Gate 2)" />
+        <select name="orientation" required>
+          <option value="corner">Corner house</option>
+          <option value="inside_lane">Inside lane</option>
+          <option value="apartment">Apartment tower</option>
+          <option value="landmark_based">Landmark-based</option>
+        </select>
+        <input id="lat" name="latitude" readonly />
+        <input id="lng" name="longitude" readonly />
+        <input id="entryLat" name="entry_latitude" readonly placeholder="Entry lat (optional)" />
+        <input id="entryLng" name="entry_longitude" readonly placeholder="Entry lng (optional)" />
+        <textarea name="instructions" placeholder="Directions: Corner house beside XYZ shop, red gate..."></textarea>
+        <input id="landmark" type="file" accept="image/*" />
+        <button type="button" id="set-entry">Use current map center as entry point</button>
+        <button type="submit">Save refined location</button>
+      </form>
+
+      <h3>Your saved locations</h3>
+      <div id="customer-history"></div>
+    </section>
+
+    <section class="card hidden" id="rider-panel">
+      <h2>2) Rider: Verify pickup/drop</h2>
+      <div id="rider-feed"></div>
+    </section>
+
+    <section class="card hidden" id="admin-panel">
+      <h2>2) Admin Analytics</h2>
+      <div id="analytics"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>
